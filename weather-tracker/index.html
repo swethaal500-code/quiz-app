@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Skywatch – Weather Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,300;9..144,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-sky="clear-day">
+  <div class="app">
+    <header class="topbar">
+      <h1 class="brand">Skywatch</h1>
+
+      <form id="search-form" class="search" autocomplete="off" role="search">
+        <label for="search-input" class="sr-only">Search for a city</label>
+        <input id="search-input" type="search" placeholder="Search a city, e.g. Chennai" />
+        <button type="submit" class="btn btn-solid">Search</button>
+        <ul id="suggestions" class="suggestions" hidden></ul>
+      </form>
+
+      <div class="tools">
+        <button id="geo-btn" class="btn" title="Use my location">My location</button>
+        <button id="unit-btn" class="btn" title="Switch units">°C</button>
+        <button id="theme-btn" class="btn" title="Toggle dark text / light text">Theme</button>
+      </div>
+    </header>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <main id="weather" class="layout" hidden>
+      <section class="now" aria-labelledby="place-name">
+        <div class="now-head">
+          <div>
+            <h2 id="place-name" class="place">—</h2>
+            <p id="place-meta" class="muted"></p>
+          </div>
+          <button id="track-btn" class="btn" aria-pressed="false">Track this city</button>
+        </div>
+
+        <div class="now-main">
+          <div id="now-temp" class="temp">--</div>
+          <div class="now-desc">
+            <div id="now-icon" class="icon" aria-hidden="true">☁️</div>
+            <p id="now-text" class="cond">—</p>
+            <p id="now-feels" class="muted"></p>
+          </div>
+        </div>
+
+        <dl class="facts">
+          <div><dt>Humidity</dt><dd id="f-humidity">--</dd></div>
+          <div><dt>Wind</dt><dd id="f-wind">--</dd></div>
+          <div><dt>Pressure</dt><dd id="f-pressure">--</dd></div>
+          <div><dt>UV index (today)</dt><dd id="f-uv">--</dd></div>
+          <div><dt>Sunrise</dt><dd id="f-sunrise">--</dd></div>
+          <div><dt>Sunset</dt><dd id="f-sunset">--</dd></div>
+        </dl>
+      </section>
+
+      <section class="panel" aria-labelledby="hourly-title">
+        <h3 id="hourly-title">Next 24 hours</h3>
+        <div id="hourly" class="hourly" tabindex="0"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="daily-title">
+        <h3 id="daily-title">7-day forecast</h3>
+        <ul id="daily" class="daily"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="tracked-title">
+        <h3 id="tracked-title">Tracked cities</h3>
+        <ul id="tracked" class="tracked"></ul>
+        <p id="tracked-empty" class="muted">No cities tracked yet. Open a city and select “Track this city”.</p>
+      </section>
+    </main>
+
+    <section id="welcome" class="welcome">
+      <p class="welcome-title">Where do you want to check the weather?</p>
+      <p class="muted">Search for a city, or use your location.</p>
+      <div id="recent" class="chips"></div>
+    </section>
+
+    <footer class="foot muted">
+      Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. No API key needed.
+    </footer>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
